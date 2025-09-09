@@ -1,7 +1,7 @@
 name: download slides
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
 
 env:
   NB_KERNEL: python
@@ -12,7 +12,7 @@ jobs:
 
   download_slides:
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
 
       - name: Checkout

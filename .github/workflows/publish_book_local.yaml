@@ -1,8 +1,8 @@
 name: publish-book-local
 
-on: 
+on:
 
-  workflow_dispatch:
+  workflow_dispatch: null
 
 env:
   NB_KERNEL: python
@@ -12,7 +12,7 @@ env:
 # This job installs dependencies, build the book, and pushes it to `gh-pages`
 jobs:
   build-and-deploy-book:
-    runs-on: [self-hosted,cml,gpu]
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v2

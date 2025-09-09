@@ -13,7 +13,7 @@ jobs:
 
   process-notebooks:
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Free up disk space
         uses: jlumbroso/free-disk-space@main
@@ -21,7 +21,7 @@ jobs:
           # this might remove tools that are actually needed,
           # if set to "true" but frees about 6 GB
           tool-cache: false
-          
+
           # all of these default to true, but feel free to set to
           # "false" if necessary for your workflow
           android: true
@@ -30,7 +30,7 @@ jobs:
           large-packages: true
           docker-images: true
           swap-storage: true
-      
+
       - name: Checkout
         uses: actions/checkout@v3
         with:
@@ -61,7 +61,8 @@ jobs:
           echo ci/ >> .gitignore
 
       - name: Install dependencies
-        if: "!contains(env.COMMIT_MESSAGE, 'skip ci') && contains(env.COMMIT_MESSAGE, 'ci:execute')"
+        if: "!contains(env.COMMIT_MESSAGE, 'skip ci') && contains(env.COMMIT_MESSAGE,
+          'ci:execute')"
         run: |
           # Install dependencies for github processing
           sudo apt install nvidia-cuda-toolkit -y
@@ -82,7 +83,7 @@ jobs:
         if: "!contains(env.COMMIT_MESSAGE, 'skip ci')"
         id: changed-files
         uses: tj-actions/changed-files@v41
-        
+
       - name: List all changed files
         run: |
           for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
